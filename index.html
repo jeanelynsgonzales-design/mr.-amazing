@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pokémon Love Game 🌸</title>
+<style>
+  body {
+    background: #ffe6f0;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    overflow: hidden;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    color: #ff3366;
+    text-align: center;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px #fff;
+  }
+
+  #score {
+    font-size: 1.2rem;
+    color: #ff66a3;
+    margin-bottom: 15px;
+  }
+
+  .heart, .pokemon {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .heart {
+    transform: rotate(45deg);
+  }
+  .heart:before, .heart:after {
+    content:"";
+    position: absolute;
+    width: 50px; height: 50px;
+    border-radius: 50%;
+  }
+  .heart.red { background-color: #ff0000; }
+  .heart.red:before, .heart.red:after { background-color: #ff0000; }
+  .heart.pink { background-color: #ff66a3; }
+  .heart.pink:before, .heart.pink:after { background-color: #ff66a3; }
+  .heart:before { top: -25px; left: 0; }
+  .heart:after { left: 25px; top: 0; }
+
+  /* Pokémon sprites (use your own small images or emojis) */
+  .pokemon {
+    font-size: 2rem;
+    user-select: none;
+  }
+
+  #kiss {
+    position: absolute;
+    font-size: 2rem;
+    text-align: center;
+    color: #ff66a3;
+    opacity: 0;
+    transition: all 1s ease-in-out;
+  }
+
+  /* Confetti style */
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #ff3366;
+    opacity: 0.8;
+    animation: fall 3s linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity:1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity:0; }
+  }
+
+</style>
+</head>
+<body>
+
+<h1>Catch All 10 Hearts & Pokémon! 💖</h1>
+<div id="score">Score: 0</div>
+<div id="kiss"></div>
+
+<script>
+let score = 0;
+const heartsNeeded = 10;
+const colors = ['red','pink'];
+
+// create floating hearts
+function createHeart(){
+  const heart = document.createElement('div');
+  heart.className = 'heart ' + colors[Math.floor(Math.random()*colors.length)];
+  heart.style.left = Math.random() * (window.innerWidth - 50) + 'px';
+  heart.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+  heart.onclick = () => {
+    score++;
+    document.getElementById('score').innerText = 'Score: ' + score;
+    heart.remove();
+    if(score >= heartsNeeded) showKiss();
+  }
+  document.body.appendChild(heart);
+}
+
+// optionally, add Pokémon emojis
+function createPokemon(){
+  const pokemons = ['⚡','🌸','🐱','💖','✨']; // can replace with small images
+  const p = document.createElement('div');
+  p.className = 'pokemon';
+  p.innerText = pokemons[Math.floor(Math.random()*pokemons.length)];
+  p.style.left = Math.random() * (window.innerWidth - 50) + 'px';
+  p.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+  p.onclick = () => {
+    score++;
+    document.getElementById('score').innerText = 'Score: ' + score;
+    p.remove();
+    if(score >= heartsNeeded) showKiss();
+  }
+  document.body.appendChild(p);
+}
+
+// create 10 hearts and 5 Pokémon
+for(let i=0;i<10;i++) createHeart();
+for(let i=0;i<5;i++) createPokemon();
+
+// show kiss + message + confetti
+function showKiss(){
+  const kiss = document.getElementById('kiss');
+  kiss.style.opacity = 1;
+  kiss.style.top = '50%';
+  kiss.style.left = '50%';
+  kiss.style.transform = 'translate(-50%, -50%) scale(1.5)';
+  kiss.innerHTML = `😘<br>I am proud of you waaaaaabsss!!<br>Mwaapieeee. I coded this for you to rekindle my love for tech and ignite the spark within you, mr. Licensed nurse!`;
+
+  // confetti
+  for(let i=0;i<50;i++){
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random()*window.innerWidth+'px';
+    c.style.backgroundColor = ['#ff3366','#ff66a3','#ff99cc'][Math.floor(Math.random()*3)];
+    c.style.animationDuration = (2+Math.random()*3)+'s';
+    document.body.appendChild(c);
+  }
+}
+</script>
+
+</body>
+</html>
